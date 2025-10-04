@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Job Is To Make You Happy</title>
+<meta name="description" content="A little love-site for my boyfriend — story, memories and silly things.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff7fb;
+    --card:#ffffff;
+    --accent:#ff6b9b;
+    --muted:#6b6b75;
+    --shadow:0 6px 20px rgba(15,15,30,0.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#1f1f28;background:linear-gradient(180deg,#fff7fb 0%, #fff 100%);}
+  a{color:var(--accent);text-decoration:none}
+  header{position:sticky;top:12px;z-index:20;display:flex;justify-content:center}
+  nav{display:flex;gap:10px;background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));padding:8px 12px;border-radius:999px;box-shadow:var(--shadow);align-items:center}
+  nav a{font-weight:600;font-size:14px;padding:8px 10px;border-radius:999px;color:#333}
+  nav a.active{background:linear-gradient(90deg,var(--accent),#ff9db8);color:white;box-shadow:0 6px 18px rgba(255,107,155,0.18)}
+  .container{max-width:980px;margin:28px auto;padding:18px}
+  .hero{background:linear-gradient(180deg, rgba(255,245,248,0.9), rgba(255,255,255,0.5));border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center;box-shadow:var(--shadow);}
+  .hero h1{font-family:'Dancing Script',cursive;font-size:40px;margin:0;color:#ff3a7a}
+  .hero p{margin:8px 0 0;color:var(--muted);line-height:1.5}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-top:18px}
+  section{margin-top:26px}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .gallery-grid img{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block}
+  footer{margin:36px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  @media (max-width:880px){.hero{grid-template-columns:1fr;padding:18px}nav{overflow:auto;padding:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav id="mainnav">
+    <a href="#home" class="active">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#firstdate">First Date</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reasons">Reasons</a>
+    <a href="#bucket">Bucket List</a>
+    <a href="#notes">Notes</a>
+    <a href="#fun">Fun</a>
+    <a href="#future">Future Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <section id="home" class="hero">
+    <div>
+      <h1>Our job is to make you happy</h1>
+      <p class="small">For you — a tiny corner of the internet where every line is about us. Built with love, for my favourite person.</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="card">
+    <h2 style="margin:0 0 8px 0">Gallery</h2>
+    <div class="gallery-grid" style="margin-top:12px">
+      <img src="images/us1.jpeg" alt="photo 1" onclick="openLightbox(this)">
+      <img src="images/us2.jpeg" alt="photo 2" onclick="openLightbox(this)">
+      <img src="images/us3.jpeg" alt="photo 3" onclick="openLightbox(this)">
+      <img src="images/us4.jpeg" alt="photo 4" onclick="openLightbox(this)">
+      <img src="images/us5.jpeg" alt="photo 5" onclick="openLightbox(this)">
+      <img src="images/us6.jpeg" alt="photo 6" onclick="openLightbox(this)">
+    </div>
+  </section>
+
+  <footer>
+    Made with love — a tiny website for my favourite human.
+  </footer>
+</div>
+
+<div id="lightbox" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60">
+  <img id="lightboxImg" src="" alt="enlarged" style="max-width:92%;max-height:82%;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.6)">
+</div>
+
+<script>
+  function openLightbox(img){
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+  document.getElementById('lightbox').addEventListener('click', ()=>document.getElementById('lightbox').style.display='none');
+</script>
+
+</body>
+</html>
